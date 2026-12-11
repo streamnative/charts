@@ -9,30 +9,36 @@ on:
       - '*'
     paths:
       - 'charts/sn-platform/**'
+      - 'charts/sn-platform-slim/**'
+      - 'ct.yaml'
+      - '.ci/clusters/values-datadog.yaml'
       - '.github/workflows/sn-platform.yml'
+
+permissions:
+  contents: read
+
+env:
+  # chart-testing v3.15.0 (ct, helm, yamllint and yamale), pinned by digest.
+  CT_IMAGE: quay.io/helmpack/chart-testing:v3.15.0@sha256:54317f2d93730ea9ca1236e3d79cd95d74110b8d733b6ab124e5829209b5f4e4
+
 jobs:
   lint-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-
-      - name: Fetch history
-        run: git fetch --prune --unshallow
-
-      - name: Lint chart
-        id: lint
-        uses: helm/chart-testing-action@v1.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          command: lint
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Install Helm
-        uses: azure/setup-helm@v3
-        id: install
-        with:
-          version: 3.7.2
-
-      - name: Install chart
+      - name: Lint charts
         run: |
-          helm dependency update charts/sn-platform
-          helm template pulsar -f .ci/clusters/values-datadog.yaml charts/sn-platform
+          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work "$CT_IMAGE" sh -c \
+            'git config --global --add safe.directory /work && ct lint --config ct.yaml --target-branch "$1"' \
+            sh "$GITHUB_BASE_REF"
+
+      - name: Render chart
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work "$CT_IMAGE" sh -c \
+            'helm dependency update charts/sn-platform && helm template pulsar -f .ci/clusters/values-datadog.yaml charts/sn-platform > /dev/null'
