@@ -2928,6 +2928,7 @@ entries:
     - https://github.com/streamnative/private-cloud/releases/download/sn-operator-v0.0.1/sn-operator-v0.0.1.tgz
     version: v0.0.1
   sn-platform:
+  - {"apiVersion": "v1", "appVersion": "3.0.0", "created": "2026-12-12T08:44:36.215038Z", "description": "StreamNative Platform Chart", "digest": "a9df9db6fbd20cc6cfb29253e7160409573660b687ed1c1a16c4e9d982ee2e6e", "home": "https://streamnative.io", "icon": "https://raw.githubusercontent.com/streamnative/charts/master/static/logo.svg", "name": "sn-platform", "urls": ["https://github.com/streamnative/charts/releases/download/sn-platform-1.11.47/sn-platform-1.11.47.tgz"], "version": "1.11.47"}
   - apiVersion: v1
     appVersion: 3.0.0
     created: "2026-09-30T04:51:48.934443214Z"
