@@ -5849,6 +5849,7 @@ entries:
     - https://github.com/streamnative/charts/releases/download/sn-platform-1.1.0/sn-platform-1.1.0.tgz
     version: 1.1.0
   sn-platform-slim:
+  - {"apiVersion": "v1", "appVersion": "3.0.0", "created": "2026-12-12T08:46:58.990712Z", "description": "StreamNative Platform Slim Chart", "digest": "7a675d9edfa747521432f18f6374326b41c199080d27318e660aab0b48a6dbfe", "home": "https://streamnative.io", "icon": "https://raw.githubusercontent.com/streamnative/charts/master/static/logo.svg", "name": "sn-platform-slim", "urls": ["https://github.com/streamnative/charts/releases/download/sn-platform-slim-1.11.47/sn-platform-slim-1.11.47.tgz"], "version": "1.11.47"}
   - apiVersion: v1
     appVersion: 3.0.0
     created: "2026-09-30T04:49:40.555664403Z"
