@@ -2069,6 +2069,7 @@ entries:
     - https://github.com/streamnative/pulsar-resources-operator/releases/download/pulsar-resources-operator-v0.1.0/pulsar-resources-operator-v0.1.0.tgz
     version: v0.1.0
   sn-console:
+  - {"apiVersion": "v2", "created": "2026-12-13T17:37:46.487654Z", "description": "StreamNative Console and the local inventory API for Private Cloud", "digest": "d3653f7daa17bf9b5cd8587b3ef9264d70eacdd0edc5eaf207e5b85a0cd137c9", "name": "sn-console", "type": "application", "urls": ["https://github.com/streamnative/private-cloud/releases/download/sn-console-2.0.0/sn-console-2.0.0.tgz"], "version": "2.0.0"}
   - apiVersion: v1
     appVersion: "1.13"
     created: "2026-03-16T09:05:24.893022227Z"
