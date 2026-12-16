@@ -155,12 +155,16 @@ cluster: {{ template "pulsar.fullname" . }}
 {{- end }}
 
 {{/*
-Create the template labels.
+Create the template labels shared across Istio injection modes.
 */}}
-{{- define "pulsar.template.labels" -}}
+{{- define "pulsar.template.baseLabels" -}}
 app: {{ template "pulsar.name" . }}
 release: {{ .Release.Name }}
 cluster: {{ template "pulsar.fullname" . }}
+{{- end }}
+
+{{- define "pulsar.template.labels" -}}
+{{- include "pulsar.template.baseLabels" . }}
 {{- if .Values.istio.enabled }}
 {{- if .Values.istio.labels }}
 {{ toYaml .Values.istio.labels }}
