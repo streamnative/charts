@@ -47,7 +47,12 @@ spec:
     serviceAccountName: {{ template "pulsar.zookeeper.serviceAccount" . }}
     {{- end }}
     labels:
+      {{- if and .Values.istio.enabled (not .Values.istio.labels) (eq .Values.istio.dataplaneMode "ambient") }}
+      {{- include "pulsar.template.baseLabels" . | nindent 6 }}
+      istio.io/dataplane-mode: "ambient"
+      {{- else }}
       {{- include "pulsar.template.labels" . | nindent 6 }}
+      {{- end }}
       component: {{ .Values.zookeeper.component }}
 {{- with .Values.zookeeper.labels }}
 {{ toYaml . | indent 6 }}
@@ -182,6 +187,17 @@ spec:
           {{- end }}
 {{- include "pulsar.zookeeper.dataLog.storage.class" . | nindent 6 }}
     reclaimPolicy: {{ .Values.zookeeper.volumes.reclaimPolicy | default "Delete" }}
+  {{- end }}
+  {{- if .Values.istio.enabled }}
+  istio:
+    enabled: true
+    {{- if .Values.istio.dataplaneMode }}
+    dataplaneMode: {{ .Values.istio.dataplaneMode }}
+    {{- end }}
+    {{- if .Values.istio.migration }}
+    mtls:
+      mode: permissive
+    {{- end }}
   {{- end }}
   config:
     serverCnxnFactory: {{ .Values.zookeeper.serverCnxnFactory }}
