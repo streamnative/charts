@@ -688,6 +688,7 @@ entries:
     - https://github.com/streamnative/charts/releases/download/0.7.0/pulsar-operator-0.7.0.tgz
     version: 0.7.0
   pulsar-resources-operator:
+  - {"apiVersion": "v2", "appVersion": "v0.22.1-rc.1", "created": "2026-12-18T09:15:27.734702Z", "digest": "3d84777a3aa970a69bf92244147d8578358fb374b42e7d3757534111a46584a1", "icon": "https://raw.githubusercontent.com/streamnative/charts/master/static/logo.svg", "kubeVersion": ">= 1.18.0-0", "name": "pulsar-resources-operator", "type": "application", "urls": ["https://github.com/streamnative/pulsar-resources-operator/releases/download/v0.22.1-rc.1/pulsar-resources-operator-v0.22.1-rc.1.tgz"], "version": "v0.22.1-rc.1"}
   - apiVersion: v2
     appVersion: v0.22.0
     created: "2026-10-27T08:36:21.796491829Z"
